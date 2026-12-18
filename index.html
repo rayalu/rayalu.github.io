@@ -1,7 +1,298 @@
 <!DOCTYPE html>
-<html>
-<head><title>Developer Page</title></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Apps Portal | ThirdEyeApps & SiddhiSadhana</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --accent-1: #0f766e; /* Teal for ThirdEyeApps */
+            --accent-1-hover: #0d9488;
+            --accent-2: #b45309; /* Warm amber/saffron for SiddhiSadhana */
+            --accent-2-hover: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        header p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .card-thirdeye .card-icon {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+        }
+
+        .card-thirdeye:hover {
+            border-color: var(--accent-1);
+        }
+
+        .card-siddhi .card-icon {
+            background: linear-gradient(135deg, #b45309, #f59e0b);
+        }
+
+        .card-siddhi:hover {
+            border-color: var(--accent-2);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            max-width: 220px;
+            padding: 0.65rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #ffffff;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .card-thirdeye .btn {
+            background-color: var(--accent-1);
+        }
+
+        .card-thirdeye .btn:hover {
+            background-color: var(--accent-1-hover);
+        }
+
+        .card-siddhi .btn {
+            background-color: var(--accent-2);
+        }
+
+        .card-siddhi .btn:hover {
+            background-color: var(--accent-2-hover);
+        }
+
+        /* Google Play Badge Button */
+        .play-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            max-width: 220px;
+            padding: 0.5rem 1rem;
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 1px solid #374151;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .play-badge:hover {
+            background-color: #1f2937;
+            transform: scale(1.02);
+        }
+
+        .play-badge-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        .play-badge-small {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #e5e7eb;
+        }
+
+        .play-badge-large {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        footer {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+            .card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
 <body>
-  <h1>Welcome</h1>
-  <p>Official developer website.</p>
+
+    <div class="container">
+        <header>
+            <h1>Android App Studio</h1>
+            <p>Explore our collection of Android applications across our two Google Play developer accounts.</p>
+        </header>
+
+        <main class="cards-grid">
+            <!-- ThirdEyeApps Card -->
+            <div class="card card-thirdeye">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <h2>ThirdEyeApps</h2>
+                <p>Home to NityaSlokas and companion Android applications designed for everyday utility and learning.</p>
+                <div class="card-actions">
+                    <a href="https://rayalu.github.io/nityaslokas.html" class="btn">Visit ThirdEyeApps &rarr;</a>
+                    <a href="https://play.google.com/store/apps/developer?id=ThirdEyeApps" target="_blank" rel="noopener noreferrer" class="play-badge" aria-label="Get ThirdEyeApps on Google Play">
+                        <svg width="20" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"/>
+                            <path fill="#34A853" d="M14.5 12.707l2.929 2.929-11.818 6.814a1.003 1.003 0 0 1-.31.115l9.2-9.858z"/>
+                            <path fill="#FBBC05" d="M18.136 14.929l3.15-1.816c.61-.352.61-1.233 0-1.585l-3.15-1.816-2.929 2.929 2.929 2.288z"/>
+                            <path fill="#EA4335" d="M5.611 1.55l11.818 6.814-2.929 2.929-9.2-9.858a.99.99 0 0 1 .311.115z"/>
+                        </svg>
+                        <span class="play-badge-text">
+                            <span class="play-badge-small">Get it on</span>
+                            <span class="play-badge-large">Google Play</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SiddhiSadhana Card -->
+            <div class="card card-siddhi">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                </div>
+                <h2>SiddhiSadhana</h2>
+                <p>Dedicated to Indian classical music apps including Lehra Box, Tabla Saathi, and practice companions.</p>
+                <div class="card-actions">
+                    <a href="https://rayalu.github.io/siddhisadhana.html" class="btn">Visit SiddhiSadhana &rarr;</a>
+                    <a href="https://play.google.com/store/apps/developer?id=SiddhiSadhana" target="_blank" rel="noopener noreferrer" class="play-badge" aria-label="Get SiddhiSadhana on Google Play">
+                        <svg width="20" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"/>
+                            <path fill="#34A853" d="M14.5 12.707l2.929 2.929-11.818 6.814a1.003 1.003 0 0 1-.31.115l9.2-9.858z"/>
+                            <path fill="#FBBC05" d="M18.136 14.929l3.15-1.816c.61-.352.61-1.233 0-1.585l-3.15-1.816-2.929 2.929 2.929 2.288z"/>
+                            <path fill="#EA4335" d="M5.611 1.55l11.818 6.814-2.929 2.929-9.2-9.858a.99.99 0 0 1 .311.115z"/>
+                        </svg>
+                        <span class="play-badge-text">
+                            <span class="play-badge-small">Get it on</span>
+                            <span class="play-badge-large">Google Play</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; <span id="year"></span> Rayalu &bull; Published on Google Play</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
+</html>
